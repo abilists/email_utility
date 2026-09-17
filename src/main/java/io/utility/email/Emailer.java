@@ -68,6 +68,10 @@ public class Emailer {
             transport.connect(emailBean.getSmtpHost(), userName, password);
             System.out.println("SMTP connection successful!");
 
+            if(emailBean.getToList().isEmpty() && !emailBean.getTo().isEmpty()) {
+            	;
+            }
+            
             for (String to : emailBean.getToList()) {
     			MimeMessage message = new MimeMessage(session);
     			message.setHeader("Content-Type", DEFAULT_CONTENTS_HTML);
@@ -111,7 +115,6 @@ public class Emailer {
 
     	     	transport.sendMessage(message, message.getAllRecipients());
             }
-
             // Automatically, call the transport.close
 		} catch (UnsupportedEncodingException ue) {
 			throw new IOException(ue);

@@ -9,6 +9,7 @@ public class EmailBean extends SmtpBean {
 	private String filePath;
 	private String replyTo;
 	private String cc;
+	private String to;
 	private List<String> toList;
 
 	public String getSubject() {
@@ -40,6 +41,12 @@ public class EmailBean extends SmtpBean {
 	}
 	public void setCc(String cc) {
 		this.cc = cc;
+	}
+	public String getTo() {
+		return to;
+	}
+	public void setTo(String to) {
+		this.to = to;
 	}
 	public List<String> getToList() {
 		return toList;
